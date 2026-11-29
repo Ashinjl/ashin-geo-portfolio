@@ -6,7 +6,8 @@ import { Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes by Ashin Geo on building online shops and learning as he goes.",
+  description: "Practical articles by Ashin Geo on building better websites and online shops.",
+  alternates: { canonical: "/writing" },
 };
 
 export default function WritingPage() {
@@ -16,13 +17,13 @@ export default function WritingPage() {
         <div className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-foreground">
           <PenLine className="size-7" aria-hidden />
         </div>
-        <p className="font-script mt-8 text-3xl text-muted">Pen and paper, soon.</p>
+        <p className="font-script mt-8 text-3xl text-muted">Coming soon.</p>
         <h1 className="mt-1 font-display text-5xl font-extrabold leading-[1.02] text-balance sm:text-7xl">
-          The first pages are still blank.
+          Articles are on the way.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-          I like turning thoughts into words. Notes on building shops and learning in public will land here.
-          Nothing is published yet.
+          This is where I&apos;ll share practical advice on websites and online shops. Nothing is published yet, but
+          you&apos;re welcome to ask me a question directly.
         </p>
       </Reveal>
       <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-3">

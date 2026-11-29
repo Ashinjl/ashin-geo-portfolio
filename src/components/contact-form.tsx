@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/magnetic";
+import { track } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 const field =
@@ -24,6 +25,7 @@ export function ContactForm() {
     const message = String(data.get("message") ?? "");
     const subject = encodeURIComponent(`Project enquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\n${name}, ${email}`);
+    track("contact_form_submit");
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setOpened(true);
   }

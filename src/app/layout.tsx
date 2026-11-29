@@ -7,6 +7,8 @@ import { AmbientLight } from "@/components/ambient-light";
 import { Cursor } from "@/components/motion/cursor";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Analytics } from "@/components/analytics";
+import { WhatsappButton } from "@/components/whatsapp-button";
 
 const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const script = Caveat({ variable: "--font-script", subsets: ["latin"], display: "swap" });
@@ -17,13 +19,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: {
     title,
     description: site.description,
     type: "website",
     siteName: site.name,
-    url: "/",
+    url: "./", // resolves to the current page's own path
     images: [{ url: "/images/desk-scene.jpg", width: 1280, height: 960, alt: "A cosy desk with a monitor, plants and a hanging lamp" }],
   },
   twitter: { card: "summary_large_image", title, description: site.description, images: ["/images/desk-scene.jpg"] },
@@ -77,6 +78,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <WhatsappButton />
+        <Analytics />
       </body>
     </html>
   );

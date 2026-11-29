@@ -15,7 +15,7 @@ export function Work() {
           <p className="eyebrow">Selected work</p>
         </Reveal>
         <SplitHeading as="h2" className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.08] text-balance sm:text-5xl lg:text-6xl">
-          {projects.length ? "Things I've built." : "My first projects are on their way."}
+          {projects.length ? "Things I've built." : "Projects coming soon."}
         </SplitHeading>
 
         {projects.length > 0 ? (
@@ -31,13 +31,12 @@ export function Work() {
             {/* Honest empty state: no invented clients or screenshots. Replace once real projects are in lib/site.ts. */}
             <div className="relative grid gap-8 rounded-md border-2 border-dashed border-line p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
               <div>
-                <p className="font-script text-3xl text-muted">Pencil sketches for now ✎</p>
+                <p className="font-script text-3xl text-muted">Case studies in progress ✎</p>
                 <p className="mt-3 max-w-lg text-lg leading-relaxed text-pretty">
-                  I&apos;m new to freelancing, so there&apos;s no long client list here yet, and I won&apos;t pad it with
-                  made-up work. Real projects will show up as they ship, each with the story behind it.
+                  Project write-ups will appear here, each explaining what was needed and what was built.
                 </p>
                 <p className="mt-3 max-w-lg text-lg leading-relaxed text-muted text-pretty">
-                  Want yours to be one of the first? I&apos;d love to hear what you&apos;re selling.
+                  Have a project in mind? I&apos;d love to hear what you&apos;re selling.
                 </p>
                 <Button asChild variant="accent" size="lg" className="mt-7">
                   <Link href="/#contact">

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { hasRealEmail, nav, site } from "@/lib/site";
+import { CookieSettings } from "@/components/cookie-settings";
 import { LinkedinIcon } from "@/components/icons";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="wrap flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
+      <div className="wrap flex flex-col gap-8 pb-28 pt-10 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-xl font-extrabold">
             {site.name}
@@ -22,6 +23,7 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <CookieSettings />
         </nav>
         <div className="flex items-center gap-5">
           {hasRealEmail && (

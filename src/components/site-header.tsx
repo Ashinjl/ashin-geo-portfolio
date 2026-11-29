@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -44,6 +45,8 @@ function useActiveSection(enabled: boolean) {
   return active;
 }
 
+const [firstName, ...lastName] = site.name.split(" ");
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -60,13 +63,15 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3">
-      <div className="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-full px-3 py-2 sm:px-4">
-        <Link href="/" className="font-display text-lg font-extrabold tracking-tight" onClick={() => setOpen(false)}>
-          {site.name}
+      <div className="glass mx-auto mt-3 flex max-w-6xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:gap-3 sm:px-4">
+        <Link href="/" className="whitespace-nowrap font-display text-base font-extrabold tracking-tight sm:text-lg" onClick={() => setOpen(false)}>
+          {firstName}
+          {/* The surname is dropped on very narrow phones so the header buttons fit. */}
+          <span className="max-[359px]:hidden"> {lastName.join(" ")}</span>
           <span className="text-lamp">.</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.id}
@@ -82,11 +87,16 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
+          <Button asChild variant="accent" className="h-9 px-3 text-sm sm:px-5">
+            <Link href="/#contact" onClick={() => setOpen(false)}>
+              {site.action}
+            </Link>
+          </Button>
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-full border border-line bg-paper md:hidden"
+            className="grid size-9 place-items-center rounded-full border border-line bg-paper lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -102,7 +112,7 @@ export function SiteHeader() {
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile"
-            className="glass mx-1 mt-2 origin-top rounded-3xl p-2 md:hidden"
+            className="glass mx-1 mt-2 origin-top rounded-3xl p-2 lg:hidden"
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}

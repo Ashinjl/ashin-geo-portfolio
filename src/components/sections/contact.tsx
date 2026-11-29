@@ -5,9 +5,9 @@ import { Doodle } from "@/components/doodle";
 import { ContactForm } from "@/components/contact-form";
 import { ContactScene } from "@/components/motion/contact-scene";
 import { SplitHeading } from "@/components/motion/split-heading";
-import { LinkedinIcon } from "@/components/icons";
+import { LinkedinIcon, WhatsappIcon } from "@/components/icons";
 import { Particles } from "@/components/particles";
-import { hasRealEmail, site } from "@/lib/site";
+import { hasRealEmail, site, whatsappUrl } from "@/lib/site";
 
 /** The closing scene is always the dark room, in both themes: it is the "lamp on" moment. */
 export function Contact() {
@@ -29,7 +29,7 @@ export function Contact() {
       <Particles count={14} />
       <div className="wrap relative py-[var(--section-y)]">
         <Reveal>
-          <p className="font-script text-3xl text-[#fbeedd]/70">Dream big.</p>
+          <p className="font-script text-3xl text-[#fbeedd]/70">Ready when you are.</p>
         </Reveal>
         <SplitHeading as="h2" className="mt-2 max-w-4xl font-display text-5xl font-extrabold leading-[1.04] text-balance sm:text-6xl lg:text-8xl">
           Got an idea? Let&apos;s make it real.
@@ -42,6 +42,17 @@ export function Contact() {
               No pressure, no jargon.
             </p>
             <ul className="mt-8 grid gap-3">
+              <li>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-lg underline-offset-4 hover:underline"
+                >
+                  <WhatsappIcon className="size-5 text-lamp" /> Chat on WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
               {hasRealEmail && (
                 <li>
                   <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 text-lg underline-offset-4 hover:underline">

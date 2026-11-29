@@ -9,7 +9,7 @@ import { SplitHeading } from "@/components/motion/split-heading";
 import { Parallax } from "@/components/parallax";
 import { Particles } from "@/components/particles";
 
-const goals = ["Build skills", "Grow my freelance work", "Enjoy the little things"];
+const promises = ["Written plan and price first", "Designed for phones first", "Guided handover at launch"];
 
 export function About() {
   return (
@@ -56,13 +56,12 @@ export function About() {
                 Next.js builds when a brand wants something a bit more special.
               </p>
               <p data-beat="" className="max-w-xl text-lg leading-relaxed text-muted text-pretty sm:text-xl">
-                I&apos;m just starting out as a freelancer, and I&apos;ll be upfront about that. It means you
-                get{" "}
+                You work directly with me from the first conversation to launch. That means{" "}
                 <span className="relative inline-block whitespace-nowrap text-foreground">
                   my full attention
                   <Doodle shape="underline" strokeWidth={3} className="absolute -bottom-1.5 left-0 h-2 w-full text-lamp" />
                 </span>
-                , plain-spoken updates, and work I&apos;m proud to put my name on.
+                , clear updates in plain language, and a site you know how to look after.
               </p>
               <div data-beat="">
                 <p className="max-w-xl text-lg leading-relaxed text-muted text-pretty sm:text-xl">
@@ -76,10 +75,10 @@ export function About() {
                   </Button>
                   <div className="w-56 rotate-2 rounded-sm bg-[#f6e8a8] p-5 pt-6 text-[#3a2a1a] shadow-[0_16px_28px_-14px_rgba(120,80,20,0.5)]">
                     <ul className="font-script space-y-1 text-2xl leading-tight">
-                      {goals.map((g) => (
-                        <li key={g} className="flex items-start gap-2">
+                      {promises.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
                           <Check className="mt-1.5 size-4 shrink-0 text-[#8a6410]" aria-hidden />
-                          {g}
+                          {item}
                         </li>
                       ))}
                     </ul>

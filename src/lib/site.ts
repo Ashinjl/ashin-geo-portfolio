@@ -5,19 +5,26 @@
 export const site = {
   name: "Ashin Geo",
   role: "Freelance web developer",
-  url: "https://ashingeo.dev", // TODO: the real domain
-  // TODO: the address enquiries should go to. While it ends in @example.com it is treated as unset.
-  email: "hello@example.com",
+  url: "https://ashingeo.com",
+  email: "ashingeojl2000@gmail.com",
   description:
     "Ashin Geo builds Shopify stores, WordPress sites and custom Next.js websites for small online shops.",
   linkedin: "https://in.linkedin.com/in/ashin-geo",
   action: "Let's talk",
+  /** Google Analytics 4 Measurement ID. Public by design: it ships in the page source. */
+  gaId: "G-44JDHL94R7",
+  /** WhatsApp number in international format, digits only (country code first), as wa.me expects. */
+  whatsapp: "916382872137",
   /**
    * Optional, shown as a small status pill in the hero when set. Leave null unless it is true today.
    * e.g. "Taking on new projects"
    */
   availability: null as string | null,
 } as const;
+
+export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  `Hi ${site.name}, I'd like to talk about a website project.`,
+)}`;
 
 export const hasRealEmail = !site.email.endsWith("@example.com");
 
