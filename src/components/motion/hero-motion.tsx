@@ -5,7 +5,7 @@ import { gsap, registerGsap, SplitText, MQ, EASE } from "@/lib/gsap";
 
 /**
  * Owns every hero animation. Children mark what they want with data-hero="<name>":
- *   greeting, headline, copy, cta, hint, pill  → fade/rise in sequence
+ *   greeting, headline, cta, hint, pill        → fade/rise in sequence
  *   desk                                        → clip-path curtain with a slow settle (inner [data-hero-img] scales)
  *   portrait, note                              → fade in after the desk
  * and data-depth="<px>" on inner layers → pointer parallax on fine-pointer devices.
@@ -45,7 +45,6 @@ export function HeroMotion({ children, className, id }: { children: ReactNode; c
         });
       }
 
-      rise("copy", 0.6);
       rise("cta", 0.75);
       rise("pill", 0.9, 10);
       rise("hint", 1.2, 10);

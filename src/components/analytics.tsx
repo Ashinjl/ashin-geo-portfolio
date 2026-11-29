@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Button } from "@/components/ui/button";
 import { getConsent, setConsent, subscribeConsent, track } from "@/lib/analytics";
@@ -43,16 +44,19 @@ export function Analytics() {
       {consent === null && (
         <section
           aria-label="Cookie choice"
-          className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] rounded-3xl border border-line bg-background p-5 shadow-[0_20px_40px_-20px_rgba(60,30,90,0.5)] sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-sm"
+          className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 right-[5.25rem] z-[60] rounded-2xl border border-line bg-background p-3 shadow-[0_20px_40px_-20px_rgba(60,30,90,0.5)] sm:bottom-24 sm:left-auto sm:right-6 sm:w-72 sm:p-4"
         >
-          <p className="text-sm leading-relaxed text-pretty">
-            May I use Google Analytics cookies to see how this site is used? Nothing is tracked unless you accept.
+          <p className="text-xs leading-relaxed text-pretty sm:text-[0.8125rem]">
+            May I use Google Analytics cookies to see how this site is used? Nothing is tracked unless you accept.{" "}
+            <Link href="/privacy" className="font-semibold underline underline-offset-2">
+              Privacy policy
+            </Link>
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <Button variant="outline" onClick={() => setConsent("denied")}>
+          <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <Button variant="outline" className="h-9 px-3" onClick={() => setConsent("denied")}>
               Decline
             </Button>
-            <Button variant="primary" onClick={() => setConsent("granted")}>
+            <Button variant="primary" className="h-9 px-3" onClick={() => setConsent("granted")}>
               Accept
             </Button>
           </div>

@@ -13,7 +13,7 @@ import { WhatsappButton } from "@/components/whatsapp-button";
 const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const script = Caveat({ variable: "--font-script", subsets: ["latin"], display: "swap" });
 
-const title = `${site.name}: ${site.role}`;
+const title = `Shopify, WordPress & Next.js Developer | ${site.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

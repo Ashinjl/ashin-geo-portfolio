@@ -7,7 +7,7 @@ import { LinkedinIcon } from "@/components/icons";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="wrap flex flex-col gap-8 pb-28 pt-10 md:flex-row md:items-center md:justify-between">
+      <div className="wrap flex flex-col gap-8 pb-28 pt-10 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="font-display text-xl font-extrabold">
             {site.name}
@@ -16,6 +16,12 @@ export function SiteFooter() {
           <p className="mt-1 text-sm text-muted">
             © {new Date().getFullYear()} {site.name}. {site.role}.
           </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+            <Link href="/privacy" className="transition-colors hover:text-foreground">
+              Privacy policy
+            </Link>
+            <CookieSettings />
+          </div>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
           {nav.map((item) => (
@@ -23,9 +29,8 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
-          <CookieSettings />
         </nav>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-5">
           {hasRealEmail && (
             <a href={`mailto:${site.email}`} className="text-sm text-muted transition-colors hover:text-foreground">
               {site.email}
@@ -40,7 +45,7 @@ export function SiteFooter() {
           >
             <LinkedinIcon className="size-5" />
           </a>
-          <Link href="/#home" className="flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground">
+          <Link href="/#home" className="flex items-center gap-1.5 whitespace-nowrap text-sm text-muted transition-colors hover:text-foreground">
             Back to top <ArrowUp className="size-4" aria-hidden />
           </Link>
         </div>

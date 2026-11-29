@@ -23,13 +23,14 @@ export function Hero() {
         <h1
           data-hero="headline"
           data-gsap=""
-          className="-ml-[0.04em] mt-3 font-display text-[clamp(2.3rem,4.9vw,4.3rem)] font-extrabold leading-[1.1] text-balance"
+          className="-ml-[0.04em] mt-3 font-display text-[clamp(2rem,min(3.8vw,6.4vh),3.4rem)] font-extrabold leading-[1.1] text-balance"
         >
-          Hi, I&apos;m Ashin. I build digital{" "}
+          Hi, I&apos;m Ashin.
+          <br /> I build Shopify{" "}
           <span className="text-accent">
-            experiences{" "}
+            &amp;&nbsp;WordPress{" "}
             <span className="relative inline-block whitespace-nowrap">
-            people love.
+            websites.
             <Doodle
               shape="underline"
               delay={1.2}
@@ -40,7 +41,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p data-hero="copy" data-gsap="" className="mt-6 max-w-sm text-lg leading-relaxed text-muted text-pretty">
+        <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted text-pretty">
           Whether it&apos;s a Shopify store, a WordPress site or something custom in Next.js, I&apos;ll help you get
           your shop online and looking its best. You&apos;ll always be talking to me directly.
         </p>

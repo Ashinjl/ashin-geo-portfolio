@@ -31,7 +31,7 @@ export function Contact() {
         <Reveal>
           <p className="font-script text-3xl text-[#fbeedd]/70">Ready when you are.</p>
         </Reveal>
-        <SplitHeading as="h2" className="mt-2 max-w-4xl font-display text-5xl font-extrabold leading-[1.04] text-balance sm:text-6xl lg:text-8xl">
+        <SplitHeading as="h2" className="mt-2 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] text-balance sm:text-5xl lg:text-6xl">
           Got an idea? Let&apos;s make it real.
         </SplitHeading>
 

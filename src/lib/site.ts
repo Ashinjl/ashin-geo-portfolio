@@ -5,7 +5,7 @@
 export const site = {
   name: "Ashin Geo",
   role: "Freelance web developer",
-  url: "https://ashingeo.com",
+  url: "https://www.ashingeo.com",
   email: "ashingeojl2000@gmail.com",
   description:
     "Ashin Geo builds Shopify stores, WordPress sites and custom Next.js websites for small online shops.",
