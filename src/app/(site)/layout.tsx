@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
-import "./globals.css";
+import { draftMode } from "next/headers";
+import "../globals.css";
 import { site } from "@/lib/site";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { AmbientLight } from "@/components/ambient-light";
@@ -9,6 +10,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Analytics } from "@/components/analytics";
 import { WhatsappButton } from "@/components/whatsapp-button";
+import { Preview } from "@/components/preview";
 
 const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const script = Caveat({ variable: "--font-script", subsets: ["latin"], display: "swap" });
@@ -54,7 +56,9 @@ const personLd = {
   sameAs: [site.linkedin],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // On only for the editor previewing drafts; visitors always get the static pages.
+  const { isEnabled: preview } = await draftMode();
   return (
     <html
       lang="en"
@@ -79,7 +83,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter />
         <WhatsappButton />
-        <Analytics />
+        {/* Previewing is not a visit, so it is not counted. */}
+        {preview ? <Preview /> : <Analytics />}
       </body>
     </html>
   );
