@@ -144,6 +144,11 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
             <External href="https://vercel.com/legal/privacy-policy">privacy policy</External>).
           </li>
           <li>
+            <strong>Sanity</strong>, which stores the articles I write. This website collects them for you, so reading an
+            article does not send your information to Sanity (
+            <External href="https://www.sanity.io/legal/privacy">privacy policy</External>).
+          </li>
+          <li>
             <strong>Google</strong>, for Gmail and, if you accept, Google Analytics (
             <External href="https://policies.google.com/privacy">privacy policy</External> and{" "}
             <External href="https://policies.google.com/technologies/partner-sites">

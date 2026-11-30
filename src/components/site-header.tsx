@@ -52,7 +52,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const section = useActiveSection(pathname === "/");
 
-  const activeId = pathname === "/writing" ? "writing" : pathname === "/" ? section : "";
+  const activeId = pathname.startsWith("/writing") ? "writing" : pathname === "/" ? section : "";
 
   useEffect(() => {
     if (!open) return;
